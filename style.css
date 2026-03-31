@@ -1,0 +1,314 @@
+/* 重置和基础样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f5f5f5;
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+  }
+}
+
+/* 主应用容器 */
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 标题样式 */
+h1 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  h1 {
+    color: #ecf0f1;
+  }
+}
+
+.app > p {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app > p {
+    color: #aaa;
+  }
+}
+
+/* 主内容布局 */
+.main-content {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* 响应式布局 */
+@media (max-width: 900px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 左侧边栏 */
+.left-sidebar {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 20px;
+  align-self: start;
+}
+
+@media (prefers-color-scheme: dark) {
+  .left-sidebar {
+    background-color: #2d2d2d;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.left-sidebar h2 {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  color: #2c3e50;
+}
+
+@media (prefers-color-scheme: dark) {
+  .left-sidebar h2 {
+    color: #ecf0f1;
+  }
+}
+
+
+
+/* 颜色选择组件 */
+color-input {
+  display: block;
+  width: 100%;
+  margin: 15px 0;
+}
+
+
+
+/* 右侧内容区域 */
+.right-content {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .right-content {
+    background-color: #2d2d2d;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.right-content h2 {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  color: #2c3e50;
+}
+
+@media (prefers-color-scheme: dark) {
+  .right-content h2 {
+    color: #ecf0f1;
+  }
+}
+
+/* 颜色列表样式 */
+#colors {
+  margin-top: 20px;
+}
+
+#colors ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+/* 颜色列表项 */
+#colors li {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  background-color: white;
+}
+
+@media (prefers-color-scheme: dark) {
+  #colors li {
+    background-color: #3d3d3d;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+}
+
+#colors li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  #colors li:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* 颜色块 */
+.color-block {
+  width: 100%;
+  height: 120px;
+  border-radius: 8px 8px 0 0;
+}
+
+/* 颜色信息 */
+.color-info {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.color-info strong {
+  font-size: 1rem;
+  color: #2c3e50;
+}
+
+@media (prefers-color-scheme: dark) {
+  .color-info strong {
+    color: #ecf0f1;
+  }
+}
+
+.color-info span {
+  font-size: 0.9rem;
+  color: #666;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  .color-info span {
+    color: #aaa;
+  }
+}
+
+/* 空状态样式 */
+#colors li:only-child {
+  grid-column: 1 / -1;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  color: #666;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+
+@media (prefers-color-scheme: dark) {
+  #colors li:only-child {
+    background-color: #3d3d3d;
+    color: #aaa;
+  }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-track {
+    background: #333;
+  }
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb {
+    background: #666;
+  }
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: #888;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#colors li {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 确保颜色输入组件正常显示 */
+.color-picker-container {
+  margin: 10px 0;
+}
+
+/* 响应式调整 */
+@media (max-width: 600px) {
+  .app {
+    padding: 10px;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  .left-sidebar,
+  .right-content {
+    padding: 15px;
+  }
+  
+  #colors ul {
+    grid-template-columns: 1fr;
+  }
+}
+
